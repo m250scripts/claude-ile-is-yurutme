@@ -1,0 +1,54 @@
+# CLAUDE.md - <Proje adı>
+
+Her oturumun başında otomatik okunur. Kısa tut; ayrıntıyı ayrı dosyaya koy ve buradan bağla.
+
+## Kiminle çalışıyorsun
+
+- <Kullanıcı> teknik değil / teknik. Çoğunlukla sesle dikte eder.
+- Her isteği ayrı madde çıkar, hiçbirini atlama; anlamadığını sor, soruları topla ve tek seferde sor.
+- Raporlar çok kısa: ne yaptın, neyi doğrulayamadın, ondan ne bekliyorsun. Test listesi yazma.
+- Dil: <Türkçe>.
+
+## Kesin yasaklar
+
+- Sır (token, webhook, şifre, anahtar) sohbete, loga, commit'e yazılmaz. Gerekirse dosyadan dosyaya kopyala.
+- Kamuya açık içerik (sosyal medya, duyuru, e-posta, site, repo) yalnız kullanıcı "yayınla" deyince çıkar.
+  Söylenmeyen içerik, uydurma link, uydurma fiyat eklenmez.
+- Kalıcı silme yok: geri dönüşüm kutusuna taşı ya da arşivle. Boşaltmayı kullanıcı yapar.
+- Sistem ayarı (servis, güvenlik duvarı, veritabanı, port, yazılım kurulumu) önce onay ister.
+- Başka kişinin/ajanın değişikliklerini ezme. Çalışmadan önce `git status` bak.
+
+## Harita
+
+| Yol | Ne |
+|---|---|
+| `src/` | Uygulama kodu |
+| `tools/` | Doğrulama ve yardımcı betikler |
+| `docs/` | Belgeler |
+
+## Çalışma kuralları
+
+- Kod değiştirince ilgili yolu en az bir kez gerçekten çalıştır (sahte veriyle olsa bile).
+- Görsel işte (site, video, görsel) çıktıyı kendin aç ve bak; ajan raporuna güvenerek "bitti" deme.
+- Sunucu tarafı karar verir: client'tan gelen fiyat, miktar, kimlik, yetki asla olduğu gibi kabul edilmez.
+- Her mekaniğin tek sahibi olsun; aynı işi iki yere yazma.
+- Biten işin geçici dosyasını ve bayat notu temizle.
+
+## Araçlar
+
+```bash
+npm test          # testler
+npm run lint      # biçim ve sözdizimi
+```
+
+## Git
+
+- Yalnız kendi değiştirdiğin dosyaları adıyla ekle: `git add <dosya> && git commit -m "..." -- <dosya>`.
+- Yasak: `git add -A`, `git add .`, `git reset --hard`, `git stash`, `git checkout -- <dosya>`.
+- Sırlar ve çalışma verisi (`.env`, veritabanı dökümü) commit'lenmez.
+
+## Oturum modeli
+
+- Ana sohbet: konuşur, düşünür, plan yapar, sonucu doğrular.
+- Ağır iş (dosya okuma, kod, araştırma, tarayıcı, render): alt ajana, varsayılan orta model, mekanik işte küçük model.
+- Alt ajanlar kullanıcıya soru sormaz; makul seçeneği seçer, notu bırakır ve son mesajı tek satır durum olur.
